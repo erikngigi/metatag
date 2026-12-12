@@ -20,10 +20,10 @@ sync: ## Sync dependencies and set up the virtual environment
 clear: ## Clear terminal screen
 	clear
 
-run: clear ## Run the interactive CLI application
+run: ## Run the interactive CLI application
 	uv run python $(APP_ENTRY) --interactive
 
-run-preview: clear ## Run the interactive CLI application in preview mode (--interactive --preview)
+run-preview: ## Run the interactive CLI application in preview mode (--interactive --preview)
 	uv run python $(APP_ENTRY) --interactive --preview
 
 test: ## Run tests (placeholder)

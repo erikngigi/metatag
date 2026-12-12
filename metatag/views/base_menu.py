@@ -141,7 +141,7 @@ class BaseMenuView:
         episode_manifest_selection: list[str] = self._safe_prompt(
             lambda: inquirer.checkbox(
                 pointer="",
-                instruction="Navigate [ ], Toggle [󱁐], Toggle All True [Ctrl+A], Toggle All False [Ctrl+A]",
+                instruction="Navigate [ ], Toggle [󱁐], Toggle All True [Ctrl+A], Toggle All False [Ctrl+N]",
                 long_instruction="To cancel this prompt press ctrl+c",
                 message="Select the episodes you want to match (Space to toggle, Enter to confirm)",
                 enabled_symbol="󰋘 ",
@@ -149,6 +149,11 @@ class BaseMenuView:
                 choices=[{"name": ep, "value": ep, "enabled": True} for ep in episode_manifest],
                 transformer=lambda result: "",
                 style=self.checkbox_selection_style,
+                keybindings={
+                    "toggle-all-true": [{"key": "c-a"}],
+                    "toggle-all-false": [{"key": "c-n"}],
+                    "toggle-all": [{"key": "c-t"}],
+                },
             ).execute(),
             exit_code=0,
         )
@@ -191,7 +196,7 @@ class BaseMenuView:
         """Prompts the user to multi-select which local files they want to include for renaming."""
         local_file_selection: list[str] = self._safe_prompt(
             lambda: inquirer.checkbox(
-                instruction="Navigate [ ], Toggle [󱁐], Toggle All True [Ctrl+A], Toggle All False [Ctrl+A]",
+                instruction="Navigate [ ], Toggle [󱁐], Toggle All True [Ctrl+A], Toggle All False [Ctrl+N]",
                 long_instruction="To cancel this prompt press ctrl+c",
                 message="Select the local files you want to rename (Space to toggle, Enter to confirm)",
                 enabled_symbol="󰋘",
@@ -199,6 +204,11 @@ class BaseMenuView:
                 choices=[{"name": f, "value": f, "enabled": True} for f in local_files],
                 transformer=lambda result: f"  Selected files: [{len(result)}]",
                 style=self.checkbox_selection_style,
+                keybindings={
+                    "toggle-all-true": [{"key": "c-a"}],
+                    "toggle-all-false": [{"key": "c-n"}],
+                    "toggle-all": [{"key": "c-t"}],
+                },
             ).execute(),
             exit_code=0,
         )

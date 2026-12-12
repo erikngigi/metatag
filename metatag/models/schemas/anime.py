@@ -63,7 +63,7 @@ class AnimeDetailsSchema(BaseModel):
     Attributes:
         id (int): Unique database identifier assigned by MyAnimeList, aliased from 'mal_id'.
         title (str): Canonical main title of the anime asset.
-        title_english (Optional[str]): Official English localization title, if available.
+        title_romanji (Optional[str]): Romanized Japanese title, if available.
         title_japanese (Optional[str]): Native Japanese title name.
         type (Optional[str]): Release presentation format (e.g., 'TV', 'Movie', 'OVA', 'Special').
         source (Optional[str]): Original source medium material origin (e.g., 'Manga', 'Light Novel').
@@ -76,7 +76,7 @@ class AnimeDetailsSchema(BaseModel):
 
     id: int = Field(..., alias="mal_id")
     title: str
-    title_english: Optional[str] = None
+    title_romanji: Optional[str] = None
     title_japanese: Optional[str] = None
     type: Optional[str] = None
     source: Optional[str] = None
@@ -92,7 +92,7 @@ class AnimeDetailsSchema(BaseModel):
     @property
     def summary_label(self) -> str:
         """Generates a standardized display string for your InquirerPy options loop."""
-        display_title = self.title_english if self.title_english else self.title
+        display_title = self.title
         ep_count = f"{self.episodes} eps" if self.episodes else "Unknown eps"
         year_str = f" ({self.year})" if self.year else ""
 

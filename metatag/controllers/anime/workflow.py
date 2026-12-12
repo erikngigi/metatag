@@ -91,7 +91,7 @@ class AnimeSelectorController:
 
                 for index, episode in enumerate(target_episode_list, start=start_index):
                     # Using 1-based continuous absolute indexing typical for anime naming conventions
-                    label = f"{selected_anime.title_english} {index:02d} - {episode.title}"
+                    label = f"{selected_anime.title} {index:02d} - {episode.title}"
                     selected_anime_episode_names.append(label)
 
                 # self.base_menu.print_episodes(selected_anime_episode_names)
@@ -120,9 +120,9 @@ class AnimeSelectorController:
                     if files_to_process:
                         # Explicit --dry-run flag: preview only, no confirmation needed
                         if getattr(args, "preview", False):
-                            anime_renamer.rename_anime_episodes(anime_name=selected_anime.title_english, preview=True)
+                            anime_renamer.rename_anime_episodes(anime_name=selected_anime.title, preview=True)
                         else:
-                            anime_renamer.rename_anime_episodes(anime_name=selected_anime.title_english, preview=True)
+                            anime_renamer.rename_anime_episodes(anime_name=selected_anime.title, preview=True)
 
                             proceed = self.base_menu.prompt_confirmation(
                                 message="Do you want to proceed with renaming these files?",
@@ -133,14 +133,12 @@ class AnimeSelectorController:
                                 cprint(colors.YELLOW, "Renaming sequence aborted by user. No files were changed.")
                                 return
 
-                            anime_renamer.rename_anime_episodes(
-                                anime_name=selected_anime.title_english, preview=args.preview
-                            )
+                            anime_renamer.rename_anime_episodes(anime_name=selected_anime.title, preview=args.preview)
                         return
 
                 elif next_action == "alternate_page":
                     self.base_menu.clear_screen()
-                    cprint(colors.CYAN, f"Reloading {selected_anime.title_english} seasons list.")
+                    cprint(colors.CYAN, f"Reloading {selected_anime.title} seasons list.")
                     continue
 
                 elif next_action == "search_again":
