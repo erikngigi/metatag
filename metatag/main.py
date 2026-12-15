@@ -12,6 +12,7 @@ from metatag.cli import CLIArgs, parse_arguments
 from metatag.colors import colors, cprint
 from metatag.controllers.workflow_router import WorkflowRouterController
 from metatag.models.anime_model import AnimeTenraiModel
+from metatag.models.tmdb_model import TMDBModel
 from metatag.models.tvmaze_model import TVMazeModel
 from metatag.views.anime_menu import AnimeMenuView
 from metatag.views.base_menu import BaseMenuView
@@ -25,6 +26,7 @@ def run_interactive_wizard(cli_args: CLIArgs) -> None:
     tvmaze = TVMazeModel()
     base_menu = BaseMenuView()
     anime_menu = AnimeMenuView()
+    tmdb = TMDBModel()
     tvmenu = TVMenuView()
 
     # 2. Inject dependencies into Controller once
@@ -32,6 +34,7 @@ def run_interactive_wizard(cli_args: CLIArgs) -> None:
         base_menu=base_menu,
         anime_tenrai=anime_tenrai,
         anime_menu=anime_menu,
+        tmdb=tmdb,
         tvmaze=tvmaze,
         tvmenu=tvmenu,
     )

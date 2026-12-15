@@ -8,7 +8,7 @@ across all interactive terminal prompts.
 
 import subprocess
 import sys
-from typing import Any, Callable
+from typing import Any, Callable, Literal, Optional
 
 from InquirerPy import inquirer
 from InquirerPy.validator import PathValidator
@@ -26,6 +26,8 @@ from metatag.colors import (
     show_selection_style,
     show_title_style,
 )
+
+MediaType = Literal["series", "movie"]
 
 
 class BaseMenuView:
@@ -65,6 +67,7 @@ class BaseMenuView:
                 choices=[
                     {"name": "Rename Anime Series", "value": "anime_series"},
                     {"name": "Rename TV Show Series", "value": "tv_series"},
+                    {"name": "Rename Movie", "value": "tmdb_search"},
                     {"name": "Edit Embedded File Metadata (MKV / MP4)", "value": "metadata_edit"},
                     {"name": "Exit", "value": "exit"},
                 ],
@@ -78,6 +81,27 @@ class BaseMenuView:
             sys.exit(0)
 
         return str(main_menu)
+
+    def prompt_media_type(self) -> MediaType:
+        """Prompts the user to restrict a search a series, movies or both.
+
+        Returns:
+            "series" or "movie" to filter, or None to search both.
+        """
+        selection: MediaType = self._safe_prompt(
+            lambda: inquirer.select(
+                message="What do you want to search for?",
+                instruction="(Ctrl+C to cancel)",
+                choices=[
+                    {"name": "Movies only", "value": "movie"},
+                    {"name": "TV series only", "value": "series"},
+                ],
+                default="series",
+                style=self.show_title_style,
+            ).execute()
+        )
+
+        return selection
 
     def prompt_target_directory(self, choices: list[str]) -> str:
         """Prompts the user to pick a target directory from a pre-scanned list."""

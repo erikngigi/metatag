@@ -15,6 +15,7 @@ dependencies = [
   "httpx",
   "tenacity",
   "pydantic>=2.13.4",
+  "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]

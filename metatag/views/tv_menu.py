@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any
 from InquirerPy import inquirer
 
 from metatag.colors import colors, cprint
+from metatag.models.schemas.tmdb import TMDBMovieSchema
 from metatag.views.base_menu import BaseMenuView
 
 if TYPE_CHECKING:
@@ -19,6 +20,18 @@ if TYPE_CHECKING:
 
 class TVMenuView(BaseMenuView):
     """Inherits base styles and renders TV-Specific selection menus."""
+
+    def prompt_search_query(self) -> str:
+        """Prompts the user for the title to search for."""
+        search_query: str = self._safe_prompt(
+            lambda: inquirer.text(
+                instruction="(Ctrl+C to cancel)",
+                invalid_message="Search query cannot be empty.",
+                message="Enter name to search:",
+                validate=lambda text: len(text.strip()) > 0,
+            ).execute()
+        )
+        return search_query.strip()
 
     def prompt_show_name(self) -> str:
         """Get the TV show name from the user via text prompt."""
@@ -31,6 +44,7 @@ class TVMenuView(BaseMenuView):
                 validate=lambda text: len(text.strip()) > 0,
             ).execute()
         )
+
         return show_name.strip()
 
     def prompt_show_selection(self, show_choices: list[dict[str, Any]]) -> TVShowSchema:
@@ -46,6 +60,20 @@ class TVMenuView(BaseMenuView):
         )
 
         return selected_show
+
+    def prompt_movie_selection(self, movie_choices: list[dict[str, Any]]) -> TMDBMovieSchema:
+        """Display pre-formatted show choices directly to the user."""
+        selected_movie: TVShowSchema = self._safe_prompt(
+            lambda: inquirer.select(
+                instruction="(Use arrow keys to navigate and Enter to select)",
+                long_instruction="To cancel this prompt press Ctrl+C",
+                message="Select matching movie:",
+                choices=movie_choices,
+                style=self.show_selection_style,
+            ).execute()
+        )
+
+        return selected_movie
 
     def prompt_season_selection(self, season_choices: list[dict[str, Any]]) -> TVSeasonSchema:
         """Display pre-formatted season choices directly to the user."""
